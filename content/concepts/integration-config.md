@@ -286,9 +286,9 @@ components:
       priceBook:
         rates:
           cpuHour: "0.031611"         # was CPU
-          spotCpuHour: "0.006655"     # was spotCPU
+          spotCPUHour: "0.006655"     # was spotCPU
           ramGbHour: "0.004237"       # was RAM
-          spotRamGbHour: "0.000892"   # was spotRAM
+          spotRAMGbHour: "0.000892"   # was spotRAM
           gpuHour: "0.95"             # was GPU
           pvGbHour: "0.00005479452"   # was storage
           networkGiB: "0.01"          # was zoneNetworkEgress
