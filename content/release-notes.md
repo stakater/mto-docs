@@ -57,7 +57,7 @@ The built-in ways of integrating ArgoCD and Vault are **deprecated** and will be
 | Deprecated | Replacement |
 |:---|:---|
 | ArgoCD — the `IntegrationConfig` integration or the `Extensions` resource | [ArgoCD v2](extensions/argocd-v2/overview.md) |
-| Vault — the `IntegrationConfig` integration | [Vault Enterprise](extensions/vault-enterprise/overview.md) |
+| Vault — the `IntegrationConfig` integration | [Vault Enterprise](vault-enterprise/overview/overview.md) |
 
 For any other tool, [build your own extension](extensions/build-your-own/overview.md). Start migrating now, and reach out to Stakater support if you need help.
 

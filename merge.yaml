@@ -127,3 +127,54 @@ operators:
       - "**/.gitkeep"
       - "concepts/architecture.md"      # shared Architecture lives in Multi-Tenancy
       - "concepts/terminology.md"       # shared Terminology lives in Multi-Tenancy
+
+  # Extensions
+  - title: OpenBao
+    section: "OpenBao"
+    slug: openbao
+    repo: https://github.com/stakater/mto-extension-openbao.git
+    docs_dir: content
+    mappings:
+      - from: "about/**"
+        into: "overview"
+        under: "Overview"
+      - from: "installation/**"
+        into: "installation"
+        under: "Installation"
+      - from: "concepts/**"
+        into: "concepts"
+        under: "Concepts"
+      - from: "how-to-guides/**"
+        into: "guides"
+        under: "Guides"
+      - from: "reference/**"
+        into: "reference"
+        under: "Reference"
+      - from: "images/**"
+        into: "images"
+    exclude:
+      - "**/.gitkeep"
+
+  - title: Vault Enterprise
+    section: "Vault Enterprise"
+    slug: vault-enterprise
+    repo: https://github.com/stakater/mto-extension-vault-enterprise.git
+    docs_dir: content
+    mappings:
+      - from: "about/**"
+        into: "overview"
+        under: "Overview"
+      - from: "installation/**"
+        into: "installation"
+        under: "Installation"
+      - from: "concepts/**"
+        into: "concepts"
+        under: "Concepts"
+      - from: "how-to-guides/**"
+        into: "guides"
+        under: "Guides"
+      - from: "reference/**"
+        into: "reference"
+        under: "Reference"
+    exclude:
+      - "**/.gitkeep"
