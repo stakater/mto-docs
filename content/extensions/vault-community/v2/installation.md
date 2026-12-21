@@ -6,7 +6,7 @@ For a platform administrator: a Vault admin sets up the login VCO uses once, the
 
 | | |
 |:---|:---|
-| Vault | **Community Edition** 2.x (tested on 2.1.1). On Vault Enterprise, use the [Vault Enterprise](../../vault-enterprise/overview.md) extension. |
+| Vault | **Community Edition** 2.x (tested on 2.1.1). On Vault Enterprise, use the [Vault Enterprise](../../../vault-enterprise/overview/overview.md) extension. |
 | One cluster per Vault | Each tenant's auth mount is configured for this cluster's API and CA. A second cluster that writes the same tenant's auth config would let its workloads log in as this cluster's. |
 | [`vault-config-operator`](https://github.com/redhat-cop/vault-config-operator) (VCO) | **v1.0.3 or later**, with drift detection on and a short sync period — see [below](#install-vault-config-operator). |
 | [Template Operator v2](../../../template-operator-v2/concepts/overview.md) (`templates.v2.stakater.com`) | **Required**, 0.0.5 or later (the extension's tests run 0.0.7) — the extension is configuration for it and does nothing without it. |

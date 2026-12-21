@@ -1,7 +1,7 @@
 # Vault Community
 
 !!! warning "Deprecated — Vault Community v1 (Legacy)"
-    This is the legacy built-in Vault integration, configured through the `IntegrationConfig`. It is **deprecated** and will be removed in a future release. Use **[Vault Community v2](../v2/overview.md)** instead — the Helm-chart extension that gives each tenant its own KV mount, per-application policies and login roles in a shared Vault Community, rendered through Template Operator v2. To move an existing setup across, see [Migrating](../v2/migrating.md). For a per-tenant Vault *namespace* — the hard isolation boundary that exists only in Vault Enterprise — use the [Vault Enterprise](../../vault-enterprise/overview.md) extension.
+    This is the legacy built-in Vault integration, configured through the `IntegrationConfig`. It is **deprecated** and will be removed in a future release. Use **[Vault Community v2](../v2/overview.md)** instead — the Helm-chart extension that gives each tenant its own KV mount, per-application policies and login roles in a shared Vault Community, rendered through Template Operator v2. To move an existing setup across, see [Migrating](../v2/migrating.md). For a per-tenant Vault *namespace* — the hard isolation boundary that exists only in Vault Enterprise — use the [Vault Enterprise](../../../vault-enterprise/overview/overview.md) extension.
 
 [Vault](https://www.vaultproject.io/) is an identity-based secret and encryption management system: it validates and authorizes a client — a person, a machine or an application — before giving it access to a secret.
 
