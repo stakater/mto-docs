@@ -198,23 +198,47 @@ def read_source_order(repo):
     return []
 
 
-def find_section(nav, title):
+def _list_sections(nav, path=()):
+    """(path, items) for every nav section whose value is a list, depth first.
+    `path` is the tuple of titles from the nav root down to the section."""
     for item in nav:
         if isinstance(item, dict):
             for key, val in item.items():
-                if key == title and isinstance(val, list):
-                    return val
                 if isinstance(val, list):
-                    found = find_section(val, title)
-                    if found is not None:
-                        return found
-    return None
+                    yield path + (key,), val
+                    yield from _list_sections(val, path + (key,))
+
+
+def find_section(nav, ref):
+    """The item list of the nav section that `ref` names, or None.
+
+    `ref` is a title, which must name exactly one section in the nav, or a
+    list of titles: the full path from the nav root, e.g. ["Templates", "v2"].
+    A title that names several sections raises ValueError, because the first
+    match is not always the section the caller means.
+    """
+    if isinstance(ref, list):
+        return next((items for path, items in _list_sections(nav)
+                     if path == tuple(ref)), None)
+    matches = [(path, items) for path, items in _list_sections(nav)
+               if path[-1] == ref]
+    if len(matches) > 1:
+        paths = "; ".join(" > ".join(path) for path, _ in matches)
+        raise ValueError(
+            f"nav section {ref!r} is ambiguous, it matches: {paths}. "
+            f"In merge.yaml, give its full path as a list of titles from the nav root.")
+    return matches[0][1] if matches else None
+
+
+def _ref_label(ref):
+    """A section ref for messages: a path reads as 'Templates > v2'."""
+    return " > ".join(ref) if isinstance(ref, list) else ref
 
 
 def insert_subtree(nav, under, title, subtree):
     section = find_section(nav, under)
     if section is None:
-        raise KeyError(f"menu section {under!r} not found in nav")
+        raise KeyError(f"menu section {_ref_label(under)!r} not found in nav")
     for item in section:
         if isinstance(item, dict) and title in item and isinstance(item[title], list):
             item[title].extend(subtree)
@@ -230,7 +254,7 @@ def insert_leaves(nav, under, leaves):
     """
     section = find_section(nav, under)
     if section is None:
-        raise KeyError(f"menu section {under!r} not found in nav")
+        raise KeyError(f"menu section {_ref_label(under)!r} not found in nav")
     section.extend(leaves)
 
 
@@ -251,7 +275,7 @@ def fill_placeholder(nav, section, nodes):
     their position. A slot left empty is an error (likely a typo)."""
     sec = find_section(nav, section)
     if sec is None:
-        raise KeyError(f"placeholder section {section!r} not found in nav")
+        raise KeyError(f"placeholder section {_ref_label(section)!r} not found in nav")
     slots = {k: item for item in sec if isinstance(item, dict)
              for k, v in item.items() if v == []}
     for node in nodes:
@@ -261,7 +285,7 @@ def fill_placeholder(nav, section, nodes):
         else:
             sec.append(node)
     if slots:
-        raise ValueError(f"unfilled slot(s) {sorted(slots)} in placeholder {section!r}")
+        raise ValueError(f"unfilled slot(s) {sorted(slots)} in placeholder {_ref_label(section)!r}")
 
 
 def _set_single_leaf(nav, under, path, label=None):
@@ -269,7 +293,7 @@ def _set_single_leaf(nav, under, path, label=None):
     path}. Relabels an existing leaf, else prepends one."""
     section = find_section(nav, under)
     if section is None:
-        raise KeyError(f"menu section {under!r} not found in nav")
+        raise KeyError(f"menu section {_ref_label(under)!r} not found in nav")
     entry = {label: path} if label else path
     for i, item in enumerate(section):
         if _leaf_path(item) == path:
@@ -312,7 +336,7 @@ def apply_group(nav, group):
     under, title, items = group["under"], group["title"], group["items"]
     section = find_section(nav, under)
     if section is None:
-        raise KeyError(f"menu section {under!r} not found in nav")
+        raise KeyError(f"menu section {_ref_label(under)!r} not found in nav")
     pages = {it["page"] for it in items}
     folder = {title: [{it["title"]: it["page"]} if it.get("title") else it["page"]
                       for it in items]}
@@ -463,10 +487,18 @@ def load_config(path):
     data = yaml.safe_load(Path(path).read_text())
     operators = []
     for raw in data["operators"]:
+        section = raw.get("section")
+        if section is not None and not (
+                isinstance(section, str)
+                or (isinstance(section, list) and section
+                    and all(isinstance(t, str) for t in section))):
+            raise ValueError(
+                f"{raw.get('title')!r}: section must be a title or a non-empty "
+                f"list of titles, got {section!r}")
         operators.append({
             "title": raw["title"],
-            "section": raw.get("section") or raw["title"],
-            "product_first": bool(raw.get("section")),
+            "section": section or raw["title"],
+            "product_first": bool(section),
             "repo": raw["repo"],
             "branch": raw.get("branch") or "",   # empty -> repo default branch
             "slug": raw.get("slug") or slugify(raw["title"]),
@@ -731,7 +763,7 @@ def run(operators, content_dir, mkdocs_path, repo_overrides=None, site_title=Non
                         if tgt[key] is not None and tgt[key] != val:
                             raise ValueError(
                                 f"concat_into {into!r}: conflicting {key} "
-                                f"{tgt[key]!r} vs {val!r}")
+                                f"{_ref_label(tgt[key])!r} vs {_ref_label(val)!r}")
                         tgt[key] = val
                 for rel in matches:
                     tgt["sections"].append((mapping["heading"], op["title"], rel))

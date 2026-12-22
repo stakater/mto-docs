@@ -6,14 +6,15 @@
 #
 # Product-first: each operator fills its own nav placeholder section (declared
 # empty in theme_override/mkdocs.yml) with Overview/Concepts/Guides sub-sections.
-# A placeholder may be nested (Templates > v2); its name must be unique
-# in the nav, since the lookup takes the first match. `site_title` labels mto-docs'
-# own section in the joined API page.
+# A placeholder may be nested (Templates > v2). It is named by its title, which
+# must be unique in the nav, or by its full path as a list, e.g.
+# ["Templates", "v2"]; an ambiguous title stops the merge. `site_title` labels
+# mto-docs' own section in the joined API page.
 site_title: "Tenant Operator"
 
 operators:
   - title: Templates v2
-    section: "v2"
+    section: ["Templates", "v2"]
     slug: template-operator-v2
     repo: https://github.com/stakater/template-operator-v2-docs.git
     docs_dir: content                # docs root inside the repo, e.g. doc/content/my-docs
