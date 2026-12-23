@@ -172,7 +172,7 @@ components:
     values:
       server:
         retention: "30d"
-        persistence:
+        persistentVolume:
           size: "50Gi"
 ```
 
