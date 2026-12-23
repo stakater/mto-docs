@@ -6,8 +6,8 @@
 
 Follow these steps to upgrade to version 1.11.x from 1.10.x
 
-- For OpenShift: update the channel from `release-1.10` to `release-1.11` in your OLM Subscription. MTO 1.11.2 requires `mto-dependencies-operator` v0.1.17 or later (v0.1.16 for 1.11.0 and 1.11.1); OLM upgrades it from the same catalog as part of the install plan.
-- For Kubernetes: update the Helm chart version to `1.11.x`. The 1.11.2 chart pulls in `mto-dependencies-operator` 0.1.17.
+- For OpenShift: update the channel from `release-1.10` to `release-1.11` in your OLM Subscription.
+- For Kubernetes: update the Helm chart version to `1.11.x`.
 
 ### v1.11.2
 
