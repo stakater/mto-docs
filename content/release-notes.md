@@ -6,8 +6,45 @@
 
 Follow these steps to upgrade to version 1.11.x from 1.10.x
 
-- For OpenShift: update the channel from `release-1.10` to `release-1.11` in your OLM Subscription. MTO 1.11 requires `mto-dependencies-operator` v0.1.16 or later; OLM upgrades it from the same catalog as part of the install plan.
-- For Kubernetes: update the Helm chart version to `1.11.x`. The chart pulls in `mto-dependencies-operator` 0.1.16.
+- For OpenShift: update the channel from `release-1.10` to `release-1.11` in your OLM Subscription.
+- For Kubernetes: update the Helm chart version to `1.11.x`.
+
+### v1.11.2
+
+_**December 22, 2026**_
+
+#### Enhancements
+
+- FinOps upgraded to [v0.2.1](https://docs.stakater.com/finops-docs/release-notes/), with the FinOps gateway at v0.1.11.
+- OpenCost now runs on Stakater's hardened image, `ghcr.io/stakater/ubi/opencost`.
+
+#### Bug Fixes
+
+- Spot CPU and RAM rates now reach the FinOps price book. Before, both the defaults and any custom `spotCPU` or `spotRAM` set in the [IntegrationConfig](concepts/integration-config.md) were silently dropped, so spot nodes were priced without them.
+- Dependencies are updated to resolve known vulnerabilities.
+
+!!! note "Behavior changes"
+    - OpenCost no longer copies every node label into each cost allocation, which cuts FinOps database growth sharply on clusters with many node labels. Prices are unchanged, but cost data can no longer be filtered or grouped by a node label key. To keep that, set `ALLOCATION_NODE_LABELS_ENABLED: "true"` in the OpenCost exporter's `extraEnv` under `components.opencost.values`.
+
+#### Component Updates
+
+| Name | Tag | Image |
+| --- | --- | --- |
+| `tenant-operator`         | v1.11.2             | `ghcr.io/stakater/public/mto/tenant-operator`             |
+| `mto-console`             | 1.0.253             | `ghcr.io/stakater/public/mto/mto-console`                 |
+| `mto-gateway`             | 1.0.173             | `ghcr.io/stakater/public/mto/mto-gateway`                 |
+| `finops-operator`         | v0.2.1              | `ghcr.io/stakater/public/finops-operator`                 |
+| `finops-gateway`          | v0.1.11             | `ghcr.io/stakater/public/finops-gateway`                  |
+| `mto-dependencies-operator` | v0.1.17           | `ghcr.io/stakater/public/mto-dependencies-operator`       |
+| `dex-config-operator`     | v0.0.7              | `ghcr.io/stakater/public/dex-config-operator`             |
+| `template-operator`       | v0.1.8              | `ghcr.io/stakater/public/template-operator`               |
+| `template-operator-v2`    | v0.0.8              | `ghcr.io/stakater/public/template-operator-v2`            |
+| `hibernation-operator`    | v0.1.104            | `ghcr.io/stakater/public/hibernation-operator`            |
+| `postgresql`              | 18.2                | `ghcr.io/stakater/public/mto/postgresql`                  |
+| `dex`                     | v0.0.7              | `ghcr.io/stakater/public/mto/dex`                         |
+| `prometheus`              | v2.55.1             | `quay.io/prometheus/prometheus`                           |
+| `kube-state-metrics`      | v2.17.0             | `ghcr.io/stakater/public/mto/kube-state-metrics`          |
+| `opencost`                | v1.121.5-11         | `ghcr.io/stakater/ubi/opencost`                           |
 
 ### v1.11.1
 
