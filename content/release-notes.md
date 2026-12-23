@@ -21,7 +21,7 @@ _**December 22, 2026**_
 #### Bug Fixes
 
 - Spot CPU and RAM rates now reach the FinOps price book. Before, both the defaults and any custom `spotCPU` or `spotRAM` set in the [IntegrationConfig](concepts/integration-config.md) were silently dropped, so spot nodes were priced without them.
-- Go is bumped to 1.26.12, `golang.org/x/net` to v0.64.0 and `go.opentelemetry.io/otel/sdk` to v1.47.0 to resolve known vulnerabilities.
+- Dependencies are updated to resolve known vulnerabilities.
 
 !!! note "Behavior changes"
     - OpenCost no longer copies every node label into each cost allocation, which cuts FinOps database growth sharply on clusters with many node labels. Prices are unchanged, but cost data can no longer be filtered or grouped by a node label key. To keep that, set `ALLOCATION_NODE_LABELS_ENABLED: "true"` in the OpenCost exporter's `extraEnv` under `components.opencost.values`.
