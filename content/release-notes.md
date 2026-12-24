@@ -15,7 +15,7 @@ _**December 22, 2026**_
 
 #### Enhancements
 
-- FinOps upgraded to [v0.2.1](https://docs.stakater.com/finops-docs/release-notes/), with the FinOps gateway at v0.1.11.
+- FinOps upgraded to [v0.2.1](https://docs.stakater.com/finops/latest/release-notes.html#v021), with the FinOps gateway at v0.1.11.
 - OpenCost now runs on Stakater's hardened image, `ghcr.io/stakater/ubi/opencost`.
 
 #### Bug Fixes
@@ -80,7 +80,7 @@ _**October 27, 2026**_
 
 #### Enhancements
 
-- FinOps upgraded to [v0.2.0](https://docs.stakater.com/finops-docs/release-notes/).
+- FinOps upgraded to [v0.2.0](https://docs.stakater.com/finops/latest/release-notes.html#v020).
 - `kube-state-metrics` is now pulled from `ghcr.io/stakater/public/mto/kube-state-metrics`, a mirror of the upstream image, so showback works on clusters that cannot reach `registry.k8s.io`.
 
 #### Bug Fixes
@@ -224,9 +224,9 @@ _**September 17, 2026**_
 - Tenant owners can now apply namespace manifests with `oc apply`, which the owner role previously did not permit.
 - Manual edits to tenant ClusterRoles and namespace LimitRanges are now reverted immediately instead of on the next scheduled reconcile.
 - FinOps cost collection and charge collection jobs now default to an hourly interval instead of every minute.
-- Templates upgraded to [v0.1.8](https://docs.stakater.com/template-operator-docs/release-notes/), adding Go template support.
+- Templates upgraded to [v0.1.8](https://docs.stakater.com/template-operator/latest/release-notes.html#v018), adding Go template support.
 - Hibernation upgraded to [v0.1.104](https://docs.stakater.com/hibernation-operator-docs/release-notes.html), a correctness release for sleep and wake.
-- FinOps upgraded to [v0.1.7](https://docs.stakater.com/finops-docs/release-notes/).
+- FinOps upgraded to [v0.1.7](https://docs.stakater.com/finops/latest/release-notes.html#v017).
 
 #### Bug Fixes
 
