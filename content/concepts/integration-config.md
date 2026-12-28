@@ -527,7 +527,7 @@ users:
 ### ArgoCD
 
 !!! danger "Deprecated"
-    Configuring ArgoCD through the `IntegrationConfig` is the legacy integration; it is **deprecated** and will be removed in a future release. Use the [ArgoCD v2 extension](../extensions/argocd-v2/overview.md) instead.
+    Configuring ArgoCD through the `IntegrationConfig` is the legacy integration; it is **deprecated** and will be removed in a future release. Use the [ArgoCD v2 extension](../argocd/overview/overview.md) instead.
 
 [ArgoCD](https://argoproj.github.io/argo-cd/) is a GitOps continuous-delivery tool for Kubernetes. When ArgoCD is installed on the cluster, MTO can create an AppProject per tenant so each tenant syncs only to its own namespaces.
 
@@ -550,7 +550,7 @@ integrations:
 ### Vault
 
 !!! danger "Deprecated"
-    Configuring Vault through the `IntegrationConfig` is the legacy Vault Community integration; it is **deprecated** and will be removed in a future release. Use the [Vault Community extension](../extensions/vault-community/v2/overview.md) instead, or the [Vault Enterprise extension](../vault-enterprise/overview/overview.md) on Vault Enterprise. To move an existing setup across, see [Migrating](../extensions/vault-community/v2/migrating.md).
+    Configuring Vault through the `IntegrationConfig` is the legacy Vault Community integration; it is **deprecated** and will be removed in a future release. Use the [Vault Community extension](../vault-community/overview/overview.md) instead, or the [Vault Enterprise extension](../vault-enterprise/overview/overview.md) on Vault Enterprise. To move an existing setup across, see [Migrating](../vault-community/guides/migrating.md).
 
 [Vault](https://www.vaultproject.io/) secures and controls access to tokens, passwords, certificates and encryption keys. When Vault is installed on the cluster, MTO can configure per-tenant access.
 
