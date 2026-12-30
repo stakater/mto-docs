@@ -6,14 +6,15 @@
 #
 # Product-first: each operator fills its own nav placeholder section (declared
 # empty in theme_override/mkdocs.yml) with Overview/Concepts/Guides sub-sections.
-# A placeholder may be nested (Templates > v2); its name must be unique
-# in the nav, since the lookup takes the first match. `site_title` labels mto-docs'
-# own section in the joined API page.
+# A placeholder may be nested (Templates > v2). It is named by its title, which
+# must be unique in the nav, or by its full path as a list, e.g.
+# ["Templates", "v2"]; an ambiguous title stops the merge. `site_title` labels
+# mto-docs' own section in the joined API page.
 site_title: "Tenant Operator"
 
 operators:
   - title: Templates v2
-    section: "v2"
+    section: ["Templates", "v2"]
     slug: template-operator-v2
     repo: https://github.com/stakater/template-operator-v2-docs.git
     docs_dir: content                # docs root inside the repo, e.g. doc/content/my-docs
@@ -127,3 +128,128 @@ operators:
       - "**/.gitkeep"
       - "concepts/architecture.md"      # shared Architecture lives in Multi-Tenancy
       - "concepts/terminology.md"       # shared Terminology lives in Multi-Tenancy
+
+  # Extensions
+  - title: OpenBao
+    section: "OpenBao"
+    slug: openbao
+    repo: https://github.com/stakater/mto-extension-openbao.git
+    docs_dir: content
+    mappings:
+      - from: "about/**"
+        into: "overview"
+        under: "Overview"
+      - from: "installation/**"
+        into: "installation"
+        under: "Installation"
+      - from: "concepts/**"
+        into: "concepts"
+        under: "Concepts"
+      - from: "how-to-guides/**"
+        into: "guides"
+        under: "Guides"
+      - from: "reference/**"
+        into: "reference"
+        under: "Reference"
+      - from: "images/**"
+        into: "images"
+    exclude:
+      - "**/.gitkeep"
+
+  - title: Vault Enterprise
+    section: "Vault Enterprise"
+    slug: vault-enterprise
+    repo: https://github.com/stakater/mto-extension-vault-enterprise.git
+    docs_dir: content
+    mappings:
+      - from: "about/**"
+        into: "overview"
+        under: "Overview"
+      - from: "installation/**"
+        into: "installation"
+        under: "Installation"
+      - from: "concepts/**"
+        into: "concepts"
+        under: "Concepts"
+      - from: "how-to-guides/**"
+        into: "guides"
+        under: "Guides"
+      - from: "reference/**"
+        into: "reference"
+        under: "Reference"
+    exclude:
+      - "**/.gitkeep"
+
+  - title: ArgoCD
+    section: ["Extensions", "ArgoCD", "v2"]
+    slug: argocd
+    repo: https://github.com/stakater/mto-extension-argocd.git
+    docs_dir: content
+    mappings:
+      - from: "about/**"
+        into: "overview"
+        under: "Overview"
+      - from: "installation/**"
+        into: "installation"
+        under: "Installation"
+      - from: "concepts/**"
+        into: "concepts"
+        under: "Concepts"
+      - from: "how-to-guides/**"
+        into: "guides"
+        under: "Guides"
+      - from: "reference/**"
+        into: "reference"
+        under: "Reference"
+    exclude:
+      - "**/.gitkeep"
+
+  - title: Grafana stack
+    section: ["Extensions", "Grafana stack"]
+    slug: grafana
+    repo: https://github.com/stakater/mto-extension-grafana.git
+    docs_dir: content
+    mappings:
+      - from: "about/**"
+        into: "overview"
+        under: "Overview"
+      - from: "installation/**"
+        into: "installation"
+        under: "Installation"
+      - from: "concepts/**"
+        into: "concepts"
+        under: "Concepts"
+      - from: "how-to-guides/**"
+        into: "guides"
+        under: "Guides"
+      - from: "reference/**"
+        into: "reference"
+        under: "Reference"
+      - from: "images/**"
+        into: "images"
+    exclude:
+      - "**/.gitkeep"
+
+  - title: Vault Community
+    section: ["Extensions", "Vault Community", "v2"]
+    slug: vault-community
+    repo: https://github.com/stakater/mto-extension-vault-community.git
+    docs_dir: content
+    mappings:
+      - from: "about/**"
+        into: "overview"
+        under: "Overview"
+      - from: "installation/**"
+        into: "installation"
+        under: "Installation"
+      - from: "concepts/**"
+        into: "concepts"
+        under: "Concepts"
+      - from: "how-to-guides/**"
+        into: "guides"
+        under: "Guides"
+      - from: "reference/**"
+        into: "reference"
+        under: "Reference"
+    exclude:
+      - "**/.gitkeep"

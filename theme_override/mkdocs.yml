@@ -54,15 +54,24 @@ plugins:
   # requirements.txt).
   - redirects:
       redirect_maps:
-        integrations/argocd-v2/applications.md: extensions/argocd-v2/applications.md
-        integrations/argocd-v2/giving-a-tenant-an-appproject.md: extensions/argocd-v2/giving-a-tenant-an-appproject.md
-        integrations/argocd-v2/identity-and-impersonation.md: extensions/argocd-v2/identity-and-impersonation.md
-        integrations/argocd-v2/installation.md: extensions/argocd-v2/installation.md
-        integrations/argocd-v2/migrating.md: extensions/argocd-v2/migrating.md
-        integrations/argocd-v2/operating.md: extensions/argocd-v2/operating.md
-        integrations/argocd-v2/overview.md: extensions/argocd-v2/overview.md
-        integrations/argocd-v2/reference.md: extensions/argocd-v2/reference.md
-        integrations/argocd-v2/security.md: extensions/argocd-v2/security.md
+        integrations/argocd-v2/applications.md: argocd/guides/applications.md
+        integrations/argocd-v2/giving-a-tenant-an-appproject.md: argocd/guides/giving-a-tenant-an-appproject.md
+        integrations/argocd-v2/identity-and-impersonation.md: argocd/concepts/identity-and-impersonation.md
+        integrations/argocd-v2/installation.md: argocd/installation/installation.md
+        integrations/argocd-v2/migrating.md: argocd/guides/migrating.md
+        integrations/argocd-v2/operating.md: argocd/guides/operating.md
+        integrations/argocd-v2/overview.md: argocd/overview/overview.md
+        integrations/argocd-v2/reference.md: argocd/reference/reference.md
+        integrations/argocd-v2/security.md: argocd/concepts/security.md
+        extensions/argocd-v2/applications.md: argocd/guides/applications.md
+        extensions/argocd-v2/giving-a-tenant-an-appproject.md: argocd/guides/giving-a-tenant-an-appproject.md
+        extensions/argocd-v2/identity-and-impersonation.md: argocd/concepts/identity-and-impersonation.md
+        extensions/argocd-v2/installation.md: argocd/installation/installation.md
+        extensions/argocd-v2/migrating.md: argocd/guides/migrating.md
+        extensions/argocd-v2/operating.md: argocd/guides/operating.md
+        extensions/argocd-v2/overview.md: argocd/overview/overview.md
+        extensions/argocd-v2/reference.md: argocd/reference/reference.md
+        extensions/argocd-v2/security.md: argocd/concepts/security.md
         integrations/argocd.md: extensions/argocd.md
         integrations/build-your-own/design-rules.md: extensions/build-your-own/design-rules.md
         integrations/build-your-own/overview.md: extensions/build-your-own/overview.md
@@ -70,32 +79,66 @@ plugins:
         integrations/build-your-own/template-operator-essentials.md: extensions/build-your-own/template-operator-essentials.md
         integrations/build-your-own/tutorial.md: extensions/build-your-own/tutorial.md
         integrations/devworkspace.md: extensions/devworkspace.md
-        integrations/grafana-stack/choosing-which-tenants.md: extensions/grafana-stack/choosing-which-tenants.md
-        integrations/grafana-stack/giving-a-tenant-a-dashboard.md: extensions/grafana-stack/giving-a-tenant-a-dashboard.md
-        integrations/grafana-stack/how-it-works.md: extensions/grafana-stack/how-it-works.md
-        integrations/grafana-stack/installation.md: extensions/grafana-stack/installation.md
-        integrations/grafana-stack/operating.md: extensions/grafana-stack/operating.md
-        integrations/grafana-stack/overview.md: extensions/grafana-stack/overview.md
-        integrations/grafana-stack/reference.md: extensions/grafana-stack/reference.md
-        integrations/grafana-stack/tenant-access-and-roles.md: extensions/grafana-stack/tenant-access-and-roles.md
-        integrations/openbao/delivery-and-login.md: extensions/openbao/delivery-and-login.md
-        integrations/openbao/encryption-and-certificates.md: extensions/openbao/encryption-and-certificates.md
-        integrations/openbao/giving-an-application-a-secret.md: extensions/openbao/giving-an-application-a-secret.md
-        integrations/openbao/installation.md: extensions/openbao/installation.md
-        integrations/openbao/operating.md: extensions/openbao/operating.md
-        integrations/openbao/overview.md: extensions/openbao/overview.md
-        integrations/openbao/reference.md: extensions/openbao/reference.md
-        integrations/openbao/secrets-and-sharing.md: extensions/openbao/secrets-and-sharing.md
-        integrations/openbao/security.md: extensions/openbao/security.md
+        integrations/grafana-stack/choosing-which-tenants.md: grafana/guides/choosing-which-tenants.md
+        integrations/grafana-stack/giving-a-tenant-a-dashboard.md: grafana/guides/giving-a-tenant-a-dashboard.md
+        integrations/grafana-stack/how-it-works.md: grafana/concepts/how-it-works.md
+        integrations/grafana-stack/installation.md: grafana/installation/installation.md
+        integrations/grafana-stack/operating.md: grafana/guides/operating.md
+        integrations/grafana-stack/overview.md: grafana/overview/overview.md
+        integrations/grafana-stack/reference.md: grafana/reference/reference.md
+        integrations/grafana-stack/tenant-access-and-roles.md: grafana/concepts/tenant-access-and-roles.md
+        extensions/grafana-stack/choosing-which-tenants.md: grafana/guides/choosing-which-tenants.md
+        extensions/grafana-stack/giving-a-tenant-a-dashboard.md: grafana/guides/giving-a-tenant-a-dashboard.md
+        extensions/grafana-stack/how-it-works.md: grafana/concepts/how-it-works.md
+        extensions/grafana-stack/installation.md: grafana/installation/installation.md
+        extensions/grafana-stack/operating.md: grafana/guides/operating.md
+        extensions/grafana-stack/overview.md: grafana/overview/overview.md
+        extensions/grafana-stack/reference.md: grafana/reference/reference.md
+        extensions/grafana-stack/tenant-access-and-roles.md: grafana/concepts/tenant-access-and-roles.md
+        integrations/openbao/delivery-and-login.md: openbao/concepts/delivery-and-login.md
+        integrations/openbao/encryption-and-certificates.md: openbao/concepts/encryption-and-certificates.md
+        integrations/openbao/giving-an-application-a-secret.md: openbao/guides/giving-an-application-a-secret.md
+        integrations/openbao/installation.md: openbao/installation/installation.md
+        integrations/openbao/operating.md: openbao/guides/operating.md
+        integrations/openbao/overview.md: openbao/overview/overview.md
+        integrations/openbao/reference.md: openbao/reference/reference.md
+        integrations/openbao/secrets-and-sharing.md: openbao/concepts/secrets-and-sharing.md
+        integrations/openbao/security.md: openbao/concepts/security.md
+        extensions/openbao/delivery-and-login.md: openbao/concepts/delivery-and-login.md
+        extensions/openbao/encryption-and-certificates.md: openbao/concepts/encryption-and-certificates.md
+        extensions/openbao/giving-an-application-a-secret.md: openbao/guides/giving-an-application-a-secret.md
+        extensions/openbao/installation.md: openbao/installation/installation.md
+        extensions/openbao/operating.md: openbao/guides/operating.md
+        extensions/openbao/overview.md: openbao/overview/overview.md
+        extensions/openbao/reference.md: openbao/reference/reference.md
+        extensions/openbao/secrets-and-sharing.md: openbao/concepts/secrets-and-sharing.md
+        extensions/openbao/security.md: openbao/concepts/security.md
         integrations/overview.md: extensions/overview.md
-        integrations/vault-enterprise/delivery-and-login.md: extensions/vault-enterprise/delivery-and-login.md
-        integrations/vault-enterprise/giving-an-application-a-secret.md: extensions/vault-enterprise/giving-an-application-a-secret.md
-        integrations/vault-enterprise/installation.md: extensions/vault-enterprise/installation.md
-        integrations/vault-enterprise/operating.md: extensions/vault-enterprise/operating.md
-        integrations/vault-enterprise/overview.md: extensions/vault-enterprise/overview.md
-        integrations/vault-enterprise/reference.md: extensions/vault-enterprise/reference.md
-        integrations/vault-enterprise/secrets-and-sharing.md: extensions/vault-enterprise/secrets-and-sharing.md
-        integrations/vault-enterprise/security.md: extensions/vault-enterprise/security.md
+        integrations/vault-enterprise/delivery-and-login.md: vault-enterprise/concepts/delivery-and-login.md
+        integrations/vault-enterprise/giving-an-application-a-secret.md: vault-enterprise/guides/giving-an-application-a-secret.md
+        integrations/vault-enterprise/installation.md: vault-enterprise/installation/installation.md
+        integrations/vault-enterprise/operating.md: vault-enterprise/guides/operating.md
+        integrations/vault-enterprise/overview.md: vault-enterprise/overview/overview.md
+        integrations/vault-enterprise/reference.md: vault-enterprise/reference/reference.md
+        integrations/vault-enterprise/secrets-and-sharing.md: vault-enterprise/concepts/secrets-and-sharing.md
+        integrations/vault-enterprise/security.md: vault-enterprise/concepts/security.md
+        extensions/vault-enterprise/delivery-and-login.md: vault-enterprise/concepts/delivery-and-login.md
+        extensions/vault-enterprise/giving-an-application-a-secret.md: vault-enterprise/guides/giving-an-application-a-secret.md
+        extensions/vault-enterprise/installation.md: vault-enterprise/installation/installation.md
+        extensions/vault-enterprise/operating.md: vault-enterprise/guides/operating.md
+        extensions/vault-enterprise/overview.md: vault-enterprise/overview/overview.md
+        extensions/vault-enterprise/reference.md: vault-enterprise/reference/reference.md
+        extensions/vault-enterprise/secrets-and-sharing.md: vault-enterprise/concepts/secrets-and-sharing.md
+        extensions/vault-enterprise/security.md: vault-enterprise/concepts/security.md
+        extensions/vault-community/v2/delivery-and-login.md: vault-community/concepts/delivery-and-login.md
+        extensions/vault-community/v2/giving-an-application-a-secret.md: vault-community/guides/giving-an-application-a-secret.md
+        extensions/vault-community/v2/installation.md: vault-community/installation/installation.md
+        extensions/vault-community/v2/migrating.md: vault-community/guides/migrating.md
+        extensions/vault-community/v2/operating.md: vault-community/guides/operating.md
+        extensions/vault-community/v2/overview.md: vault-community/overview/overview.md
+        extensions/vault-community/v2/reference.md: vault-community/reference/reference.md
+        extensions/vault-community/v2/secrets-and-sharing.md: vault-community/concepts/secrets-and-sharing.md
+        extensions/vault-community/v2/security.md: vault-community/concepts/security.md
         integrations/vault/vault.md: extensions/vault-community/v1-legacy/vault.md
         extensions/vault/vault.md: extensions/vault-community/v1-legacy/vault.md
         about/key-features.md: overview/key-features.md
@@ -107,7 +150,7 @@ plugins:
         kubernetes-resources/tenant/tenant-overview.md: concepts/tenant.md
         kubernetes-resources/quota.md: concepts/quota.md
         kubernetes-resources/extensions.md: concepts/extensions.md
-        integrations/openbao/readme.md: extensions/openbao/overview.md
+        integrations/openbao/readme.md: openbao/overview/overview.md
         kubernetes-resources/integration-config.md: concepts/integration-config.md
         installation/overview.md: getting-started/installation/overview.md
         installation/openshift.md: getting-started/installation/openshift.md
@@ -221,56 +264,18 @@ nav:
       - extensions/overview.md
       - ArgoCD:
           - v2:
-              - extensions/argocd-v2/overview.md
-              - extensions/argocd-v2/installation.md
-              - extensions/argocd-v2/giving-a-tenant-an-appproject.md
-              - extensions/argocd-v2/applications.md
-              - extensions/argocd-v2/identity-and-impersonation.md
-              - extensions/argocd-v2/security.md
-              - extensions/argocd-v2/operating.md
-              - extensions/argocd-v2/reference.md
-              - extensions/argocd-v2/migrating.md
+              - Overview: []
           - v1 – Legacy: extensions/argocd.md
       - Grafana stack:
-          - extensions/grafana-stack/overview.md
-          - extensions/grafana-stack/how-it-works.md
-          - extensions/grafana-stack/installation.md
-          - extensions/grafana-stack/giving-a-tenant-a-dashboard.md
-          - extensions/grafana-stack/tenant-access-and-roles.md
-          - extensions/grafana-stack/choosing-which-tenants.md
-          - extensions/grafana-stack/operating.md
-          - extensions/grafana-stack/reference.md
+          - Overview: []
       - Vault Enterprise:
-          - extensions/vault-enterprise/overview.md
-          - extensions/vault-enterprise/installation.md
-          - extensions/vault-enterprise/giving-an-application-a-secret.md
-          - extensions/vault-enterprise/secrets-and-sharing.md
-          - extensions/vault-enterprise/delivery-and-login.md
-          - extensions/vault-enterprise/security.md
-          - extensions/vault-enterprise/operating.md
-          - extensions/vault-enterprise/reference.md
+          - Overview: []
       - Vault Community:
           - v2:
-              - extensions/vault-community/v2/overview.md
-              - extensions/vault-community/v2/installation.md
-              - extensions/vault-community/v2/giving-an-application-a-secret.md
-              - extensions/vault-community/v2/secrets-and-sharing.md
-              - extensions/vault-community/v2/delivery-and-login.md
-              - extensions/vault-community/v2/security.md
-              - extensions/vault-community/v2/operating.md
-              - extensions/vault-community/v2/reference.md
-              - extensions/vault-community/v2/migrating.md
+              - Overview: []
           - v1 – Legacy: extensions/vault-community/v1-legacy/vault.md
       - OpenBao:
-          - extensions/openbao/overview.md
-          - extensions/openbao/installation.md
-          - extensions/openbao/giving-an-application-a-secret.md
-          - extensions/openbao/secrets-and-sharing.md
-          - extensions/openbao/encryption-and-certificates.md
-          - extensions/openbao/delivery-and-login.md
-          - extensions/openbao/security.md
-          - extensions/openbao/operating.md
-          - extensions/openbao/reference.md
+          - Overview: []
       - extensions/devworkspace.md
       - Build your own:
           - extensions/build-your-own/overview.md

@@ -164,6 +164,30 @@ def test_find_section():
     assert m.find_section(nav, "Nope") is None
 
 
+def _v2_nav():
+    """Two `v2` sections, as in theme_override/mkdocs.yml: Templates > v2 is
+    already filled, Extensions > ArgoCD > v2 is a placeholder."""
+    return [
+        {"Templates": [{"v2": [{"Overview": "tpl/overview.md"}]}]},
+        {"Extensions": [{"ArgoCD": [{"v2": [{"Overview": []}]}]}]},
+    ]
+
+
+def test_find_section_ambiguous_title_raises():
+    with pytest.raises(ValueError) as err:
+        m.find_section(_v2_nav(), "v2")
+    assert "Templates > v2" in str(err.value)
+    assert "Extensions > ArgoCD > v2" in str(err.value)
+
+
+def test_find_section_by_path():
+    nav = _v2_nav()
+    assert m.find_section(nav, ["Extensions", "ArgoCD", "v2"]) == [{"Overview": []}]
+    assert m.find_section(nav, ["Extensions", "Vault", "v2"]) is None
+    assert m.find_section(nav, ["ArgoCD", "v2"]) is None   # a path starts at the root
+    assert m.find_section(nav, "Nope") is None
+
+
 def test_insert_subtree_appends_title_node():
     nav = _sample_nav()
     m.insert_subtree(nav, "API Reference", "Template Operator", ["a/b.md"])
@@ -241,6 +265,29 @@ def test_fill_placeholder_slots_scoped_to_section():
     m.fill_placeholder(nav, "B", [{"Overview": "b.md"}])
     assert nav[1]["B"] == [{"Overview": "b.md"}]
     assert nav[0]["A"] == [{"Overview": []}]
+
+
+def test_fill_placeholder_ambiguous_title_raises_and_fills_nothing():
+    nav = _v2_nav()
+    with pytest.raises(ValueError):
+        m.fill_placeholder(nav, "v2", [{"Overview": "argocd/overview.md"}])
+    assert nav == _v2_nav()
+
+
+def test_fill_placeholder_by_path():
+    nav = _v2_nav()
+    m.fill_placeholder(nav, ["Extensions", "ArgoCD", "v2"],
+                       [{"Overview": "argocd/overview.md"}, {"Guides": "argocd/guides.md"}])
+    assert nav == [
+        {"Templates": [{"v2": [{"Overview": "tpl/overview.md"}]}]},
+        {"Extensions": [{"ArgoCD": [{"v2": [{"Overview": "argocd/overview.md"},
+                                            {"Guides": "argocd/guides.md"}]}]}]},
+    ]
+
+
+def test_fill_placeholder_missing_path_names_it():
+    with pytest.raises(KeyError, match="Extensions > Vault > v2"):
+        m.fill_placeholder(_v2_nav(), ["Extensions", "Vault", "v2"], [])
 
 
 def test_set_single_leaf_with_label():
@@ -516,6 +563,20 @@ def test_load_config_section_defaults_to_title(tmp_path):
     assert ops[1]["section"] == "Finance"        # explicit override
     assert ops[0]["product_first"] is False      # no explicit section -> legacy
     assert ops[1]["product_first"] is True       # explicit section -> product-first
+
+
+def test_load_config_section_path(tmp_path):
+    cfg = tmp_path / "merge.yaml"
+    cfg.write_text("operators:\n  - title: Templates v2\n    section: [Templates, v2]\n"
+                   "    repo: r\n    mappings: []\n")
+    op = m.load_config(str(cfg))[0]
+    assert op["section"] == ["Templates", "v2"]
+    assert op["product_first"] is True
+    for bad in ("7", "[]", "[Templates, 2]", "{Templates: v2}"):
+        cfg.write_text(f"operators:\n  - title: T\n    section: {bad}\n"
+                       "    repo: r\n    mappings: []\n")
+        with pytest.raises(ValueError):
+            m.load_config(str(cfg))
 
 
 def test_run_copies_files_and_injects_nav(tmp_path):
